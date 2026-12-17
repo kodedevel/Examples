@@ -1,8 +1,7 @@
 # Kodedevel.ir Examples
 examples of kodedevel.ir go here
 
-In this repository i added some tiny project examples from kodedevel.ir.
-
+In this repository i added some tiny project examples from kodedevel.ir
 This includes:
 
 ## Data Structure
