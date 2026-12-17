@@ -13,4 +13,4 @@ This includes:
 - Tiny Android projects
 
 ## etc
-- and etc.
+- etc.
