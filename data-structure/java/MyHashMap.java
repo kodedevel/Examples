@@ -1,6 +1,4 @@
 
-import java.util.LinkedList;
-
 public class MyHashMap<K, V> {
 
     private static final int DEFAULT_CAPACITY = 16;
@@ -11,7 +9,7 @@ public class MyHashMap<K, V> {
 
     private int size = 0;
 
-    private LinkedList<Entry<K, V>>[] buckets;
+    private MyLinkedList<Entry<K, V>>[] buckets;
 
     public MyHashMap(int capacity, float loadFactor) {
         if (loadFactor <= 0 || loadFactor > 1) {
@@ -23,7 +21,7 @@ public class MyHashMap<K, V> {
         this.loadFactor = loadFactor;
         this.capacity = capacity;
 
-        buckets = (LinkedList<Entry<K, V>>[]) new LinkedList[capacity];
+        buckets = (MyLinkedList<Entry<K, V>>[]) new MyLinkedList[capacity];
     }
 
     public MyHashMap(int capacity) {
@@ -48,12 +46,13 @@ public class MyHashMap<K, V> {
     public V get(K key) {
 
         int index = hash(key);
-        LinkedList<Entry<K, V>> bucket = buckets[index];
+        MyLinkedList<Entry<K, V>> bucket = buckets[index];
 
         if (bucket != null) {
-            for (Entry<K, V> entry : bucket) {
-                if (entry.getKey().equals(key)) {
-                    return entry.getValue();
+
+            for(int i=0; i<bucket.getSize(); i++){
+                if(bucket.get(i).getKey().equals(key)){
+                    return bucket.get(i).value;
                 }
             }
         }
@@ -64,9 +63,9 @@ public class MyHashMap<K, V> {
     public boolean containsKey(K key) {
 
         int index = hash(key);
-        LinkedList<Entry<K, V>> bucket = buckets[index];
+        MyLinkedList<Entry<K, V>> bucket = buckets[index];
 
-        for (int i = 0; i < bucket.size(); i++) {
+        for (int i = 0; i < bucket.getSize(); i++) {
             if (bucket.get(i).getKey().equals(key)) {
                 return true;
             }
@@ -87,23 +86,23 @@ public class MyHashMap<K, V> {
             resize();
         }
 
-        LinkedList<Entry<K, V>> bucket = buckets[index];
+        MyLinkedList<Entry<K, V>> bucket = buckets[index];
 
         if (containsKey(key)) {
 
-            for (Entry<K, V> entry : bucket) {
-                if (entry.getKey().equals(key)) {
-                    return entry.setValue(value);
+            for(int i=0; i<bucket.getSize(); i++){
+                if(bucket.get(i).getKey().equals(key)){
+                    return bucket.get(i).setValue(value);
                 }
             }
 
         } else {
 
             if (bucket == null) {
-                buckets[index] = new LinkedList<>();
+                buckets[index] = new MyLinkedList<>();
             }
 
-            buckets[index].add(new Entry<>(key, value));
+            buckets[index].addLast(new Entry<>(key, value));
 
             size++;
         }
@@ -116,9 +115,9 @@ public class MyHashMap<K, V> {
         if (containsKey(key)) {
 
             int index = hash(key);
-            LinkedList<Entry<K, V>> bucket = buckets[index];
+            MyLinkedList<Entry<K, V>> bucket = buckets[index];
 
-            for (int i = 0; i < bucket.size(); i++) {
+            for (int i = 0; i < bucket.getSize(); i++) {
                 if (bucket.get(i).getKey().equals(key)) {
                     size--;
                     return bucket.remove(i).getValue();
@@ -135,12 +134,12 @@ public class MyHashMap<K, V> {
         Entry<K, V>[] entries = (Entry<K, V>[]) new Entry[size];
 
         int index = 0;
-        for (LinkedList<Entry<K, V>> list : buckets) {
+        for (MyLinkedList<Entry<K, V>> list : buckets) {
             if (list != null) {
-                for (Entry<K, V> entry : list) {
-                    if (entry != null) {
-                        entries[index++] = entry;
-                    }
+
+                for(int i=0; i < list.getSize(); i++){
+                    if(list.get(i) != null)
+                    entries[index++] = list.get(i);
                 }
             }
         }
@@ -158,15 +157,15 @@ public class MyHashMap<K, V> {
     }
 
     private void resize() {
-        LinkedList<Entry<K, V>>[] oldBuckets = buckets;
+        MyLinkedList<Entry<K, V>>[] oldBuckets = buckets;
         size = 0;
         capacity *= 2;
-        buckets = (LinkedList<Entry<K, V>>[]) new LinkedList[capacity];
+        buckets = (MyLinkedList<Entry<K, V>>[]) new MyLinkedList[capacity];
 
-        for (LinkedList<Entry<K, V>> bucket : oldBuckets) {
+        for (MyLinkedList<Entry<K, V>> bucket : oldBuckets) {
             if (bucket != null) {
-                for (Entry<K, V> entry : bucket) {
-                    put(entry.getKey(), entry.getValue());
+                for(int i=0; i< bucket.getSize(); i++){
+                    put(bucket.get(i).getKey(), bucket.get(i).getValue());
                 }
             }
         }
@@ -179,10 +178,10 @@ public class MyHashMap<K, V> {
 
         sb.append("[ ");
 
-        for (LinkedList<Entry<K, V>> bucket : buckets) {
+        for (MyLinkedList<Entry<K, V>> bucket : buckets) {
             if (bucket != null) {
-                for (Entry<K, V> entry : bucket) {
-                    sb.append(entry).append(" ");
+                for(int i=0; i< bucket.getSize(); i++){
+                    sb.append(bucket.get(i)).append(" ");
                 }
             }
         }

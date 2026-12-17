@@ -1,5 +1,3 @@
-//My MyLinkedList Should be imported from MyLinkedList.kt
-
 class MyQueue<E>() {
     private val list: MyLinkedList<E> = MyLinkedList()
     

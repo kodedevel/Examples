@@ -1,3 +1,5 @@
+import java.util.LinkedList
+
 class MyHashMap<K, V> (var capacity: Int = DEFAULT_CAPACITY,val loadFactor: Float = DEFAULT_LOAD_FACTOR) {
 
     var size: Int = 0

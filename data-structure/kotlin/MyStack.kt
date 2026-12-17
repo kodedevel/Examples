@@ -1,5 +1,3 @@
-//MyLinkedList should be imported from MyLinkedList.kt
-
 class MyStack<E>() {
     
     private val list: MyLinkedList<E> = MyLinkedList()
