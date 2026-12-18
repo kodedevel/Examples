@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Guess The Number</string>
+    <string name="guess_message_too_high">Your Guess is too High</string>
+    <string name="guess_message_too_low">Your Guess is too Low</string>
+    <string name="guess_message_correct">Your Guess is correct</string>
+    <string name="guess_message_invalid_input">Invalid input</string>
+    <string name="guess_result">Your Result goes here</string>
+    <string name="text_field_guess_label">Guess Field</string>
+    <string name="text_field_guess_place_holder">Guess The Number</string>
+</resources>
