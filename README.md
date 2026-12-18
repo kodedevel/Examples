@@ -10,6 +10,3 @@ This includes:
 
 ## Android Projects
 - Tiny Android projects
-
-## etc
-- etc.
