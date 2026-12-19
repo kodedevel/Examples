@@ -114,7 +114,7 @@ public class MyLinkedList<E> {
             throw new IndexOutOfBoundsException();
         }
 
-        Node<E> newNode = new Node<>(element);
+        Node<E> newNode = new Node<>(element, null, null);
 
         if (index == 0) {
             addFirst(element);

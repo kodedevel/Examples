@@ -50,8 +50,8 @@ public class MyHashMap<K, V> {
 
         if (bucket != null) {
 
-            for(int i=0; i<bucket.getSize(); i++){
-                if(bucket.get(i).getKey().equals(key)){
+            for (int i = 0; i < bucket.getSize(); i++) {
+                if (bucket.get(i).getKey().equals(key)) {
                     return bucket.get(i).value;
                 }
             }
@@ -90,8 +90,8 @@ public class MyHashMap<K, V> {
 
         if (containsKey(key)) {
 
-            for(int i=0; i<bucket.getSize(); i++){
-                if(bucket.get(i).getKey().equals(key)){
+            for (int i = 0; i < bucket.getSize(); i++) {
+                if (bucket.get(i).getKey().equals(key)) {
                     return bucket.get(i).setValue(value);
                 }
             }
@@ -137,9 +137,10 @@ public class MyHashMap<K, V> {
         for (MyLinkedList<Entry<K, V>> list : buckets) {
             if (list != null) {
 
-                for(int i=0; i < list.getSize(); i++){
-                    if(list.get(i) != null)
-                    entries[index++] = list.get(i);
+                for (int i = 0; i < list.getSize(); i++) {
+                    if (list.get(i) != null) {
+                        entries[index++] = list.get(i);
+                    }
                 }
             }
         }
@@ -164,7 +165,7 @@ public class MyHashMap<K, V> {
 
         for (MyLinkedList<Entry<K, V>> bucket : oldBuckets) {
             if (bucket != null) {
-                for(int i=0; i< bucket.getSize(); i++){
+                for (int i = 0; i < bucket.getSize(); i++) {
                     put(bucket.get(i).getKey(), bucket.get(i).getValue());
                 }
             }
@@ -180,7 +181,7 @@ public class MyHashMap<K, V> {
 
         for (MyLinkedList<Entry<K, V>> bucket : buckets) {
             if (bucket != null) {
-                for(int i=0; i< bucket.getSize(); i++){
+                for (int i = 0; i < bucket.getSize(); i++) {
                     sb.append(bucket.get(i)).append(" ");
                 }
             }

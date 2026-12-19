@@ -1,7 +1,6 @@
 
 import java.util.NoSuchElementException;
 
-
 public class MyList<E> {
 
     private static final int INITIAL_CAPACITY = 3;
