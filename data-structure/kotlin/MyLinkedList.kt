@@ -137,10 +137,26 @@ class MyLinkedList<E> {
 
         return removedNode!!.element
     }
- 
-    fun removeLast(index: Int): E? {
-        <span class="code-comment">//TODO left as an exercise
-        return null
+
+    fun remove(index: Int): E? {
+
+        if (size == 0 || index >= size || index < 0) throw IllegalArgumentException("index is Zero or greater than or equals to size")
+
+        var count = 0
+        var currentNode = firstNode
+
+        while (count != index){
+            currentNode = currentNode?.next
+            count++
+        }
+
+        currentNode?.next?.prev = currentNode.prev
+        currentNode?.prev?.next = currentNode.next
+
+        size--
+
+        return currentNode?.element
+
     }
 
    private data class Node<E>(val element: E, var next: Node<E>? = null, var prev: Node<E>? = null)
