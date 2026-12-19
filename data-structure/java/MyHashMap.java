@@ -65,6 +65,10 @@ public class MyHashMap<K, V> {
         int index = hash(key);
         MyLinkedList<Entry<K, V>> bucket = buckets[index];
 
+        if (bucket == null) {
+            return false;
+        }
+
         for (int i = 0; i < bucket.getSize(); i++) {
             if (bucket.get(i).getKey().equals(key)) {
                 return true;
